@@ -1,0 +1,300 @@
+import cv2
+
+# Read image
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg", cv2.IMREAD_COLOR)
+
+if img is None:   
+    print("Error: Image not found.")
+else:
+    # Resize image (width, height)
+    img_resized = cv2.resize(img, (800, 600))
+
+    cv2.imshow("GeeksforGeeks", img_resized)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+----------------------------------------------------
+
+ 
+import cv2
+
+cap = cv2.VideoCapture(r"C:\Users\rakam\Downloads\12245222_1080_1920_30fps.mp4")
+
+if not cap.isOpened():
+    print("Error: Could not open video file.")
+    exit()
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+
+    # Resize frame to fit screen
+    frame = cv2.resize(frame, (900, 600)) 
+
+    cv2.imshow("Video", frame)
+
+    if cv2.waitKey(25) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+---------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg", 0)
+identity = img.copy()
+negative = 255 - img
+plt.figure(figsize=(10,4))
+plt.subplot(1,3,1)
+plt.title("Original Image")
+plt.imshow(img, cmap='gray')
+plt.axis('off')
+plt.subplot(1,3,2)
+plt.title("Identity Transformation")
+plt.imshow(identity, cmap='gray')
+plt.axis('off')
+plt.subplot(1,3,3)
+plt.title("Negative Transformation")
+plt.imshow(negative, cmap='gray')
+plt.axis('off')
+plt.tight_layout()
+plt.show() 
+
+
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------
+
+
+
+
+
+import cv2, numpy as np, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg",0)
+
+c = [1,5,20]
+plt.subplot(241); plt.imshow(img,cmap='gray'); plt.title("Original"); plt.axis('off')
+
+for i,v in enumerate(c):
+    log = np.uint8(v*np.log(1+img))
+    inv = np.uint8(v*(np.exp(img/255)-1))
+
+    plt.subplot(2,4,i+2); plt.imshow(log,cmap='gray')
+    plt.title("Logarithmic " + str(v)) 
+    plt.axis('off')
+
+    plt.subplot(2,4,i+6); plt.imshow(inv,cmap='gray')
+    plt.title(f'Inv Log c={v}'); plt.axis('off')
+
+plt.show()
+
+
+
+--------------------------------------------
+
+
+
+
+import cv2, numpy as np, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg",0)/255.0
+gamma = [0.4,0.8,1.5,2.5]
+
+plt.subplot(151); plt.imshow(img,cmap='gray'); plt.title("Original"); plt.axis('off')
+
+for i,g in enumerate(gamma):
+    out = np.uint8((img**g)*255)
+    plt.subplot(1,5,i+2)
+    plt.imshow(out,cmap='gray')
+    plt.title(f'γ={g}')
+    plt.axis('off')
+
+plt.show()
+
+------------------------------------------
+
+
+
+import cv2, matplotlib.pyplot as plt
+
+img = cv2.cvtColor(cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg"), cv2.COLOR_BGR2RGB)
+
+h, w = img.shape[:2]
+res = cv2.resize(img,(600,300))
+rot = cv2.warpAffine(img, cv2.getRotationMatrix2D((w//2,h//2),45,1),(w,h))
+fh, fv = cv2.flip(img,1), cv2.flip(img,0)
+crop = img[100:300,150:350]
+
+titles = ["Original","Resized","Rotated","H Flip","V Flip","Cropped"]
+imgs = [img,res,rot,fh,fv,crop]
+
+for i in range(6):
+    plt.subplot(2,3,i+1)
+    plt.imshow(imgs[i])
+    plt.title(titles[i])
+    plt.axis("off")
+
+plt.show()
+ 
+
+
+-----------------------------------------------------------------------
+
+
+
+
+import cv2, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg", 0)
+k = [2,4,8]
+
+plt.subplot(1,4,1); plt.imshow(img,'gray'); plt.title("Original"); plt.axis('off')
+
+for i,v in enumerate(k):
+    plt.subplot(1,4,i+2)
+    plt.imshow(img[::v,::v],'gray')
+    plt.title(f"k={v}"); plt.axis('off')
+
+plt.show()
+
+
+
+
+
+------------------------------------------------------------------------
+
+
+
+
+
+import cv2, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg")
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+levels = [2,4,8]
+
+plt.subplot(1,4,1); plt.imshow(img); plt.title("Original"); plt.axis('off')
+
+for i,L in enumerate(levels):
+    q = (img // (256//L)) * (256//L)
+    plt.subplot(1,4,i+2)
+    plt.imshow(q); plt.title(f"L={L}"); plt.axis('off')
+
+plt.show()
+
+
+
+-----------------------------------------------------------------
+
+
+
+
+
+import cv2, numpy as np, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg", 0)
+
+# Contrast Stretching
+r1,r2,s1,s2 = 70,140,0,255
+cs = np.piecewise(img,
+                  [img<=r1, (img>r1)&(img<=r2), img>r2],
+                  [lambda r:(s1/r1)*r,
+                   lambda r:((s2-s1)/(r2-r1))*(r-r1)+s1,
+                   lambda r:((255-s2)/(255-r2))*(r-r2)+s2]).astype('uint8')
+
+# Intensity Level Slicing
+ils = np.zeros_like(img)
+ils[(img>=100)&(img<=150)] = 255
+
+# Bit Plane Slicing (MSB)
+bps = ((img>>7)&1)*255
+
+plt.subplot(2,2,1); plt.imshow(img,cmap='gray'); plt.title("Original"); plt.axis('off')
+plt.subplot(2,2,2); plt.imshow(cs,cmap='gray'); plt.title("Contrast"); plt.axis('off')
+plt.subplot(2,2,3); plt.imshow(ils,cmap='gray'); plt.title("ILS"); plt.axis('off')
+plt.subplot(2,2,4); plt.imshow(bps,cmap='gray'); plt.title("Bit Plane"); plt.axis('off')
+plt.show()
+
+
+
+
+=---------------------------------------------------------------------------
+
+
+
+
+
+
+import cv2, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg")
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+h, w = img.shape[:2]
+size = (w*4, h*4)
+
+imgs = [img,
+        cv2.resize(img, size, cv2.INTER_NEAREST),
+        cv2.resize(img, size, cv2.INTER_LINEAR),
+        cv2.resize(img, size, cv2.INTER_CUBIC)]
+
+titles = ["Original","Nearest","Bilinear","Bicubic"]
+
+for i in range(4):
+    plt.subplot(1,4,i+1)
+    plt.title(titles[i])
+    plt.imshow(imgs[i])
+    plt.axis("off")
+
+plt.show()
+
+--------------------------------------------------------------------------------------
+
+
+
+import cv2, matplotlib.pyplot as plt
+
+img = cv2.imread(r"C:\Users\rakam\OneDrive\Desktop\cvpr-image.jpeg",0)
+
+hist = cv2.calcHist([img],[0],None,[256],[0,256])
+img_eq = cv2.equalizeHist(img)
+hist_eq = cv2.calcHist([img_eq],[0],None,[256],[0,256])
+
+plt.subplot(221);plt.imshow(img,'gray');plt.title("Original");plt.axis('off')
+plt.subplot(222);plt.plot(hist);plt.title("Histogram")
+plt.subplot(223);plt.imshow(img_eq,'gray');plt.title("Equalized");plt.axis('off')
+plt.subplot(224);plt.plot(hist_eq);plt.title("Equalized Hist")
+plt.show()
+
+
+
+
+
+

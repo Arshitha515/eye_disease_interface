@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retina AI Analyzer</title>
+  <style>
+    /* [All your styles untouched] */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f0f4f8;
+      color: #003366;
+    }
+
+    .navbar {
+      background: #002244;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-container img {
+      width: 40px;
+    }
+
+    .logo-title {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #00eaff;
+      font-style: italic;
+    }
+
+    .hero {
+      margin-top: 90px;
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #0077b6, #003566);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .analyzer-section {
+      background: rgba(255, 255, 255, 0.95);
+      margin: 30px auto;
+      padding: 40px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      color: #002244;
+    }
+
+    .analyzer-section h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #002244;
+    }
+
+    .analyzer-section p {
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .analyzer-section input[type="file"] {
+      margin: 15px 0;
+    }
+
+    .btn {
+      background: #00eaff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #002244;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #00c2d4;
+    }
+
+    .preview {
+      margin-top: 30px;
+    }
+
+    .preview img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-section {
+      background: #ffffffcc;
+      padding: 50px 20px;
+      text-align: center;
+      color: #002244;
+      max-width: 900px;
+      margin: 40px auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      background: #002244;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #00eaff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="logo" />
+      <div>
+        <div class="logo-title">Retina AI Analyzer</div>
+        <div class="subtitle">Diagnose Smarter, See Better</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>AI-Powered Retina Disease Detection</h1>
+    <p>Upload a retina image and let our deep learning model assist in identifying potential eye conditions with precision.</p>
+  </section>
+
+  <!-- Analyzer Section -->
+  <section class="analyzer-section">
+    <h2>Upload Retina Image</h2>
+    <p>Select a retina scan image to begin analysis using AI.</p>
+    <form id="upload-form" action="/analyze" method="POST" enctype="multipart/form-data">
+      <input type="file" id="image-upload" name="file" accept="image/*" required />
+      <br />
+      <button type="submit" class="btn">Analyze</button>
+    </form>
+
+    <div class="preview">
+      <h3>Image Preview:</h3>
+      <img id="preview-img" src="https://via.placeholder.com/300x250?text=No+Image+Uploaded" alt="Retina Preview" />
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>About Retina AI Analyzer</h2>
+    <p>
+      Retina AI Analyzer is a web-based tool powered by deep learning to assist in the detection of retina-related diseases.
+      By uploading a retina scan, our model analyzes the image to predict possible conditions like diabetic retinopathy or macular degeneration.
+      Additionally, the tool provides advanced visual explanations using Grad-CAM and SHAP to help understand the AI's prediction focus and feature importance.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Contact: <a href="mailto:support@retinaai.com">support@retinaai.com</a> | &copy; 2025 Retina AI Analyzer</p>
+  </footer>
+
+  <script>
+    const input = document.getElementById('image-upload');
+    const preview = document.getElementById('preview-img');
+
+    input.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+      }
+    });
+  </script>
+</body>
+</html>

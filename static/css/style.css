@@ -1,0 +1,63 @@
+/* static/css/style.css */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('https://images.unsplash.com/photo-1588776814546-bb064805f8e0?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 40px;
+  width: 90%;
+  max-width: 600px;
+  color: #fff;
+  text-align: center;
+}
+
+input[type="file"] {
+  margin: 20px 0;
+  color: #fff;
+}
+
+button {
+  background: #00eaff;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00c0d1;
+}
+
+.image-block {
+  margin: 20px 0;
+}
+
+.image-block img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #fff;
+  text-decoration: underline;
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnosis Result - Retina AI</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #d6f0ff, #f7fbff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar img {
+      height: 35px;
+    }
+
+    .logo-title {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #00d5ff;
+      font-style: italic;
+    }
+
+    .container {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .result-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+
+    .result-card h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #0066cc;
+    }
+
+    .result-card h3 {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #1a1a2e;
+    }
+
+    .result-card p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .result-image {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      margin: 15px 0;
+    }
+
+    .debug-info {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #f0f0f0;
+      border-radius: 5px;
+      text-align: left;
+      font-family: monospace;
+      font-size: 12px;
+      color: #333;
+      display: none;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #00d5ff;
+      color: #000;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .back-btn:hover {
+      background-color: #00b2cc;
+    }
+
+    .footer {
+      background: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #00d5ff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .result-card {
+        padding: 20px;
+      }
+
+      .result-card h2 {
+        font-size: 24px;
+      }
+
+      .result-card h3 {
+        font-size: 18px;
+      }
+
+      .back-btn {
+        font-size: 14px;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='img/eye-icon.png') }}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'" alt="Eye Icon" />
+      <div>
+        <div class="logo-title">Retina AI</div>
+        <div class="subtitle">Diagnose Smarter, See Better</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="result-card">
+      <h2>Diagnosis Result</h2>
+      <p><strong>Prediction:</strong> {{ prediction }}</p>
+      <p><strong>Confidence:</strong> {{ confidence }}%</p>
+
+      <h3>Grad-CAM Visualization</h3>
+      <img src="{{ url_for('static', filename=gradcam_path) }}" alt="GradCAM visualization" class="result-image" 
+           onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/image-placeholder.png') }}'; console.error('Failed to load GradCAM image');" />
+
+      <h3>SHAP Explanation</h3>
+      <img src="{{ url_for('static', filename=shap_path) }}" alt="SHAP explanation" class="result-image"
+           onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/image-placeholder.png') }}'; console.error('Failed to load SHAP image');" />
+
+      <p>This result was generated using advanced deep learning with Grad-CAM and SHAP to highlight relevant regions.</p>
+
+      <!-- Debug info - hidden by default -->
+      <div class="debug-info">
+        <p>GradCAM Path: {{ url_for('static', filename=gradcam_path) }}</p>
+        <p>SHAP Path: {{ url_for('static', filename=shap_path) }}</p>
+      </div>
+
+      <a href="{{ url_for('index') }}" class="back-btn">Analyze Another Image</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Contact: <a href="mailto:support@retinaai.com">support@retinaai.com</a> | &copy; 2025 Retina AI</p>
+  </footer>
+
+  <script>
+    // Add this to show debug info in case of errors
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check if images loaded successfully
+      const images = document.querySelectorAll('.result-image');
+      let errorCount = 0;
+      
+      images.forEach(img => {
+        img.addEventListener('error', function() {
+          errorCount++;
+          if (errorCount > 0) {
+            document.querySelector('.debug-info').style.display = 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
