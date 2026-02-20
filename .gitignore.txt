@@ -1,5 +1,10 @@
 __pycache__/
 dataset/
 outputs/
+static/outputs/
+static/uploads/
 venv/
 *.pyc
+*.jpg
+*.jpeg
+*.png
